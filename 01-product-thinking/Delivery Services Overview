@@ -1,0 +1,27 @@
+Full Business Solution Walkthrough presentation below.
+
+It goes through overview of E2E solution within F&CS (Fulfilment & Core Services) domain.
+
+It covers
+
+Customer order fulfilment
+Happy flows
+Delivery services (SGRs)
+Time windows/capacity
+Allocation/inventory
+Fulfilment (picking, packing and preparation)
+CDU concept (aka: LU)
+Core Services (delivery, collect, linehaul, provided services)
+Order closure
+Order modifications
+Internal returns
+
+Reverse logistics covers flows that are going back to an IKEA location. This includes
+
+Internal returns
+External returns
+External returns of an exchange
+Removals
+Attached are documents for these flow
+
+For V1 of WorkOrderManager (service that i own as a senior product owner) there are flows that support the lifecycle of a workorder (entity of the customer order)
