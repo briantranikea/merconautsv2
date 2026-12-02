@@ -1,0 +1,61 @@
+This file contains V2 (new data model) of delivery services
+
+1. Overview & Introduction
+Purpose
+This documentation serves as a central knowledge hub where developers, business developers, product managers, and other stakeholders can:
+
+Understand the work order flows and business processes
+
+Access external links to contracts and API specifications
+
+Get current state information about the project implementation
+
+Onboard new team members efficiently
+
+Facilitate cross-team collaboration and alignment
+
+
+
+2. Business Context
+What is a Work Order?
+A Work Order is a request for a service offered by IKEA that needs to be orchestrated and fulfilled by service providers. It represents a complete business transaction that may involve multiple activities across different service providers.
+
+Examples of Work Orders:
+
+Customer delivery
+
+Product assembly service
+
+Installation and setup service
+
+External returns
+
+Exchanges
+Delivery to external lockers
+What is an Activity?
+An Activity is a specific work unit that needs to be completed by a service provider as part of a work order.
+
+Examples of Activities:
+
+Deliver goods at a external locker station
+
+Book a locker with a service provider
+
+Deliver goods to customer location
+
+Assembly a list of products requested by a client
+What is a Task?
+A Task represents the sequence of steps a service provider needs to execute to complete an activity.
+
+Example - Delivery Activity Tasks:
+
+Pick-up Task: Collect goods from warehouse
+
+Drop-off Task: Deliver goods to customer
+
+
+
+
+
+3. Work Order flows
+Work Order Create flow
