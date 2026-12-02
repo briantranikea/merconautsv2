@@ -25,3 +25,51 @@ Removals
 Attached are documents for these flow
 
 For V1 of WorkOrderManager (service that i own as a senior product owner) there are flows that support the lifecycle of a workorder (entity of the customer order)
+
+## Work order lifecycle flows
+
+The following diagrams recreate the four Work Order Manager flows from the provided images.
+
+### Work order creation
+
+```mermaid
+flowchart LR
+    ISOM[ISOM (Solace)] -->|Work Order Create/Modify| CON[con-app]
+    CON -->|Work Order Create/Modify| HUB[work-order-hub]
+    HUB -->|Work Order| FAREYE[FarEye]
+    HUB --> CONNECTOR[Centiro Connector]
+    CONNECTOR --> CENTIRO[Centiro]
+    HUB -. DB replica .-> API[work-order-api]
+    API --> USERS[Kaskad, Teams, etc.]
+```
+
+### Work order confirmation
+
+Centiro and FarEye send platform confirmations to the Work Order Hub. Centiro also provides lead-time information. The hub sends the resulting work order confirmation to ISOM (Solace).
+
+```mermaid
+flowchart LR
+    CENTIRO[Centiro] -->|Platform confirmation + lead time| HUB[Work Order Hub]
+    FAREYE[FarEye] -->|Platform confirmation| HUB
+    HUB -->|Work Order Confirmation| ISOM[ISOM (Solace)]
+```
+
+### Parcel ready event
+
+```mermaid
+flowchart LR
+    CPS[CPS] -->|Confirm parcel| WOFF[WOFF]
+    WOFF -->|Ready Event| HUB[Work Order Hub]
+    HUB --> FAREYE[FarEye]
+```
+
+### Work order cancellation
+
+```mermaid
+flowchart LR
+    ISOM[ISOM] -->|Work Order Cancellation| CON[con-app]
+    CON -->|Work Order Cancel| HUB[work-order-hub]
+    HUB --> CONNECTOR[Centiro Connector]
+    CONNECTOR --> CENTIRO[Centiro]
+    HUB --> FAREYE[FarEye]
+```
